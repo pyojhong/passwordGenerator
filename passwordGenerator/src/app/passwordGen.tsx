@@ -8,10 +8,10 @@ export default function passwordGen() {
     const allChars = lowerChar + upperChar + numbers + symbols;
 
     const index = 8;
+
     try {
         const password = selectChar(allChars, index);
         if (password !== null) {
-            console.log(`패스워드 작성 완료: ${password}`);
             return password;
         } else {
             console.log(`null 발생, 종료`);
@@ -19,9 +19,8 @@ export default function passwordGen() {
         }
     } catch (e) {
         console.log('에러:', e);
+        return null;
     }
-    
-    return null;
 }
 
 function selectChar(allChars: string, index: number) {
@@ -34,7 +33,6 @@ function selectChar(allChars: string, index: number) {
         for (let i = 0; i < index; i++) {
             const idx = Math.floor(Math.random() * allChars.length);
             password += allChars[idx];
-            console.log(`현재 패스워드 진행: ${password}`);
         }
         return password;
     } catch (e) {
@@ -42,5 +40,3 @@ function selectChar(allChars: string, index: number) {
         return null;
     }
 };
-
-passwordGen();
